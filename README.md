@@ -34,29 +34,37 @@ The dark bar at the top of every owner page lets you:
 
 The **Simulator** page shows every WhatsApp message as members receive it. It also lets you open any member's, client's or trainer's app.
 
-## Use Neon (Vercel Postgres)
+## Deploy to Vercel with Neon
 
-1. In Vercel, go to your project, then **Storage**, then **Create** and choose **Neon**. Copy the `DATABASE_URL`.
-2. Put it in `spotter/.env.local`:
+1. **Import the repo** in Vercel (Add New → Project). Framework: Next.js. Root directory: the folder that holds `package.json`.
+2. **Add environment variables** (Settings → Environment Variables):
+   | Name | Value |
+   |---|---|
+   | `AUTH_SECRET` | a long random string (signs login sessions) |
+   | `CRON_SECRET` | a random string (protects `/api/cron/scheduler`) |
+   | `DEMO_MODE` | `true` for the demo (demo clock, simulators), `false` for real use |
+   | `MESSAGING_MODE` | `demo` until a WhatsApp provider is connected |
+
+   Never set `ALLOW_DEMO_LOGIN` on a live site: it allows sign-in without a password.
+3. **Attach the database:** Storage → Create Database → Neon → connect it to the project. Vercel adds `DATABASE_URL` for you.
+4. **Fill the database once** from your computer (copy `DATABASE_URL` from Storage → Neon → .env.local tab):
+   ```powershell
+   $env:DATABASE_URL="postgresql://..."; npm run db:setup
    ```
-   DATABASE_URL=postgres://...neon.tech/neondb?sslmode=require
-   AUTH_SECRET=<a long random string>
-   CRON_SECRET=<a random string>
-   ```
-3. Run `npm run dev` again. The app runs its migrations on Neon and fills in the demo data the first time.
+   This creates the tables and the demo data. Running it again keeps existing data.
+5. **Redeploy** (Deployments → ⋯ → Redeploy) so the app picks up the new variables.
 
-## Deploy to Vercel
+`vercel.json` runs the reminder scheduler once a day, the limit on the Hobby plan. For reminders every 15 minutes, use the Pro plan or an external pinger that calls `/api/cron/scheduler` with `Authorization: Bearer <CRON_SECRET>`.
 
-Push the `spotter` folder to GitHub and import it in Vercel (the root directory is `spotter`). Then:
-- Connect Neon through Storage.
-- Add `AUTH_SECRET` and `CRON_SECRET`.
+## Use Neon locally
 
-`vercel.json` runs the scheduler once a day, which is the limit on the Hobby plan. For reminders every 15 minutes, you need the Pro plan or an external pinger that calls `/api/cron/scheduler` with `Authorization: Bearer <CRON_SECRET>`.
+Put `DATABASE_URL=postgresql://...` in `.env.local` and run `npm run dev`. Without it, the app uses the built-in local database in `.data/`.
 
 ## Scripts
 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server on port 3456 |
+| `npm run db:setup` | Create tables and demo data in the database at `DATABASE_URL` (one time, for Neon) |
 | `npm run build && npm start` | Production build on port 3456 |
 | `npm run db:reset` | Delete the local database. It's recreated with fresh demo data on the next start. Stop the server first. |

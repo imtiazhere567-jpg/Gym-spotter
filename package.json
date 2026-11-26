@@ -8,6 +8,7 @@
     "start": "next start -p 3456",
     "lint": "eslint",
     "db:generate": "drizzle-kit generate",
+    "db:setup": "tsx --conditions=react-server scripts/db-setup.ts",
     "db:reset": "node -e \"require('fs').rmSync('.data',{recursive:true,force:true});console.log('Local database deleted. It will be recreated on next start.')\"",
     "demo": "next build && next start -p 3456"
   },

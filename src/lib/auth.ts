@@ -6,6 +6,7 @@ export type Role = "owner" | "trainer" | "member" | "client";
 export type Session = { uid: number; role: Role; name: string };
 
 export const SESSION_COOKIE = "spotter_session";
+if (process.env.VERCEL && !process.env.AUTH_SECRET) console.error("[spotter] AUTH_SECRET is not set. Add it in Vercel → Settings → Environment Variables, then redeploy.");
 const secret = new TextEncoder().encode(process.env.AUTH_SECRET ?? "spotter-dev-secret-change-me-in-production");
 
 export async function signSession(s: Session): Promise<string> {

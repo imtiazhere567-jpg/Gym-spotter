@@ -29,6 +29,8 @@ async function connect(): Promise<DB> {
     await migrate(db, { migrationsFolder: MIGRATIONS });
     return db as unknown as DB;
   }
+  // Vercel's disk is read-only: the embedded local database can't work there.
+  if (process.env.VERCEL) throw new Error("DATABASE_URL is not set. In Vercel: Project → Storage → connect a Neon database, then redeploy.");
   const { PGlite } = await import("@electric-sql/pglite");
   const { drizzle } = await import("drizzle-orm/pglite");
   const { migrate } = await import("drizzle-orm/pglite/migrator");

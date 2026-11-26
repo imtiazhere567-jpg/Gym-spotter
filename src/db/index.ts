@@ -26,7 +26,9 @@ async function connect(): Promise<DB> {
     const { drizzle } = await import("drizzle-orm/neon-http");
     const { migrate } = await import("drizzle-orm/neon-http/migrator");
     const db = drizzle(neon(url), { schema });
-    await migrate(db, { migrationsFolder: MIGRATIONS });
+    // On Vercel the tables are created once with `npm run db:setup`; skip the migration files at runtime
+    // (they may not be bundled, and checking them slows every cold start). Set RUN_MIGRATIONS=1 to force.
+    if (!process.env.VERCEL || process.env.RUN_MIGRATIONS === "1") await migrate(db, { migrationsFolder: MIGRATIONS });
     return db as unknown as DB;
   }
   // Vercel's disk is read-only: the embedded local database can't work there.

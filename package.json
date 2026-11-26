@@ -1,0 +1,39 @@
+{
+  "name": "spotter",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack -p 3456",
+    "build": "next build",
+    "start": "next start -p 3456",
+    "lint": "eslint",
+    "db:generate": "drizzle-kit generate",
+    "db:reset": "node -e \"require('fs').rmSync('.data',{recursive:true,force:true});console.log('Local database deleted. It will be recreated on next start.')\"",
+    "demo": "next build && next start -p 3456"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.7",
+    "@neondatabase/serverless": "^1.0.1",
+    "bcryptjs": "^3.0.2",
+    "date-fns": "^4.1.0",
+    "drizzle-orm": "^0.44.5",
+    "jose": "^6.1.0",
+    "lucide-react": "^0.460.0",
+    "next": "15.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "server-only": "^0.0.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.4",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.4",
+    "tsx": "^4.20.5",
+    "typescript": "^5"
+  }
+}

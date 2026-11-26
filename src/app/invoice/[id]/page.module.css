@@ -1,0 +1,12 @@
+.page { min-height: 100vh; background: var(--bg); padding: 32px 16px 48px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.bar { width: 100%; max-width: 440px; display: flex; align-items: center; gap: 8px; }
+.sp { flex: 1; }
+/* A5-ish: 148mm wide is ~560px; keep it a bit narrower on screen for a receipt feel. */
+.card { width: 100%; max-width: 440px; box-shadow: 0 12px 32px -16px rgb(16 24 40 / .25); border-radius: 12px; }
+
+@media print {
+  @page { size: A5; margin: 12mm; }
+  .page { background: #fff; padding: 0; min-height: 0; }
+  .bar { display: none !important; }
+  .card { box-shadow: none; max-width: 100%; }
+}

@@ -1,0 +1,7 @@
+.tbl { min-width: 820px; }
+.plain { text-decoration: none; }
+.plain:hover { text-decoration: underline; }
+.nowrap { white-space: nowrap; }
+.sub { display: block; font-size: 12px; color: var(--muted); }
+.down { color: var(--success); font-size: 12px; font-weight: 600; }
+.up { color: var(--warning); font-size: 12px; font-weight: 600; }

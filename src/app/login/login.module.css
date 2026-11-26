@@ -1,0 +1,46 @@
+.wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 100vh; background: var(--bg); }
+
+/* Photo panel: B&W gym interior under an Ink gradient, text sits in the dark lower third. */
+.brand { position: relative; overflow: hidden; background: var(--ink-950); color: #fff; padding: 40px clamp(28px, 5vw, 64px); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 100vh; }
+.photo { object-fit: cover; object-position: 40% 50%; filter: grayscale(1) contrast(1.05); transform: scale(1.02); }
+.shade { position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgb(14 17 22 / .55) 0%, rgb(14 17 22 / .15) 32%, rgb(14 17 22 / .55) 58%, rgb(14 17 22 / .96) 100%),
+  linear-gradient(90deg, rgb(14 17 22 / .35), transparent 60%); }
+.brandTop, .pitch { position: relative; z-index: 1; }
+.brandTop { display: flex; align-items: center; gap: 12px; }
+.pitch { display: flex; flex-direction: column; gap: 16px; max-width: 520px; }
+.eyebrow { font: 500 11px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--volt-400); }
+.pitch h1 { font-size: clamp(38px, 4.6vw, 64px); line-height: .98; letter-spacing: -0.035em; }
+.pitch h1 em { font-style: normal; color: var(--volt-400); }
+.pitch p { color: #D0D7DE; font-size: 16px; max-width: 42ch; line-height: 1.55; }
+.points { list-style: none; margin: 8px 0 0; padding: 18px 0 0; display: flex; gap: 32px; border-top: 1px solid rgb(255 255 255 / .14); }
+.points li { display: flex; flex-direction: column; gap: 2px; }
+.points b { font: 700 28px var(--f-display); letter-spacing: -0.02em; color: #fff; font-variant-numeric: tabular-nums; }
+.points span { font-size: 12.5px; color: #9BA4B0; }
+
+.main { display: grid; place-items: center; padding: 48px 24px; }
+.card { width: min(420px, 100%); display: flex; flex-direction: column; gap: 20px; }
+.card h2 { font-size: 30px; }
+.form { display: flex; flex-direction: column; gap: 14px; }
+.pass { position: relative; }
+.pass button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; padding: 6px; color: var(--muted); display: grid; }
+.demoHead { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 18px; }
+.demos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.demo { display: flex; gap: 10px; align-items: flex-start; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.demo:hover:not(:disabled) { border-color: var(--volt-700); }
+.demo b { display: block; font-size: 14px; }
+.demo small { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.demoIc { width: 32px; height: 32px; border-radius: 9px; background: var(--volt-400); color: var(--ink-950); display: grid; place-items: center; flex: none; }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: 1fr; }
+  .brand { min-height: 0; padding: 28px 20px 32px; gap: 72px; }
+  .pitch h1 { font-size: 34px; }
+  .points { gap: 22px; }
+  .points b { font-size: 22px; }
+}
+@media (max-width: 460px) { .demos { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .photo { animation: settle 1.2s ease-out both; }
+  @keyframes settle { from { transform: scale(1.07); } to { transform: scale(1.02); } }
+}

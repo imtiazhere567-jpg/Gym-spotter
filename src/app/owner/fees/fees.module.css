@@ -1,0 +1,49 @@
+.search { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; height: 40px; width: 260px; max-width: 100%; color: var(--muted); }
+.search:focus-within { outline: 2px solid var(--volt-700); outline-offset: 2px; }
+.search input { border: 0; outline: 0; background: transparent; width: 100%; color: var(--text); height: 100%; }
+.warn { color: var(--warning); font-weight: 600; }
+.bad { color: var(--danger); font-weight: 600; }
+.grid { align-items: start; }
+.sticky { position: sticky; top: 56px; }
+.n { font-size: 11px; margin-left: 5px; font-variant-numeric: tabular-nums; opacity: .8; }
+.tbl { min-width: 980px; }
+.nowrap { white-space: nowrap; }
+.amt { font-weight: 600; }
+.mono { font: 500 12px var(--f-mono); display: block; }
+.sub { font-size: 12px; color: var(--muted); display: block; }
+.sel td { background: var(--volt-50); }
+.sel td:first-child { box-shadow: inset 3px 0 0 var(--volt-700); }
+.method { height: 30px; width: auto; padding: 0 6px; font-size: 12.5px; border-radius: 8px; }
+.searchNote { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+.receiptWrap { padding: 0 18px; }
+.rActions { display: flex; gap: 8px; padding: 14px 18px 18px; flex-wrap: wrap; }
+.rActions > * { flex: 1; }
+
+/* Collected by month: bar chart, each month is a link that filters the table */
+.total6 { font-size: 12.5px; color: var(--muted); }
+.total6 b { color: var(--text); font-size: 14px; margin-left: 4px; }
+.chart { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.col { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 8px 8px; border-radius: 12px; text-decoration: none; color: inherit; border: 1.5px solid transparent; transition: background .15s, border-color .15s; }
+.col:hover { background: var(--bg); }
+.col:focus-visible { outline: 2px solid var(--volt-700); outline-offset: 2px; }
+.colVal { text-align: center; font-size: 13.5px; }
+.colTrack { height: 120px; border-radius: 10px; background: repeating-linear-gradient(to top, var(--bg) 0 29px, var(--line) 29px 30px); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.colTrack i { display: block; width: 62%; max-width: 56px; background: var(--volt-700); border-radius: 8px 8px 3px 3px; }
+.colTrack em { display: block; width: 62%; max-width: 56px; height: 3px; border-radius: 3px; background: var(--line); }
+.colLabel { text-align: center; font-weight: 600; font-size: 13px; display: flex; flex-direction: column; }
+.colLabel small { font-weight: 500; font-size: 11px; color: var(--muted); }
+.colNow .colTrack i { background: var(--ink-950); }
+.colNow .colLabel small { color: var(--volt-700); }
+.colSel { border-color: var(--volt-700); background: var(--volt-50); }
+.colSel .colTrack { background: repeating-linear-gradient(to top, #EEF7D6 0 29px, #DDEBB8 29px 30px); }
+@media (max-width: 760px) { .chart { grid-template-columns: repeat(3, minmax(0, 1fr)); } .colTrack { height: 90px; } }
+@media (max-width: 1200px) { .sticky { position: static; } }
+
+/* Print from this page: only the receipt. */
+@media print {
+  .grid { display: block; }
+  .grid > :global(.c8), .rActions, .sticky > :global(.panel-h) { display: none !important; }
+  .stripPanel { display: none !important; }
+  .sticky { border: 0; box-shadow: none; position: static; }
+  .receiptWrap { max-width: 440px; margin: 0 auto; padding: 0; }
+}

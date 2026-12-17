@@ -134,14 +134,71 @@ table.tbl { width: 100%; border-collapse: collapse; min-width: 560px; }
 .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--muted); }
 .chip.on { background: var(--ink-950); border-color: var(--ink-950); color: #fff; }
 @media (max-width: 1200px) { .c8, .c7, .c6, .c5, .c4 { grid-column: span 12; } }
-@media (max-width: 900px) {
+/* ---------- Owner shell on phones and tablets: top bar + slide-in menu (same pattern as our other systems) ---------- */
+.owner-top, .owner-scrim, .owner-close-btn, .demobar .db-toggle { display: none; }
+@media (max-width: 1000px) {
   .owner { grid-template-columns: 1fr; }
-  .owner-side { position: static; height: auto; padding: 12px 16px; gap: 10px; }
-  .owner-side .gymcard, .owner-side .owner-me, .owner-side .navlabel { display: none; }
-  .owner-nav { flex-direction: row; overflow-x: auto; }
-  .owner-nav a { white-space: nowrap; }
-  .owner-main { padding: 0 16px 32px; }
-  .demobar { margin: 0 -16px; padding: 8px 16px; }
+  .owner-top { display: flex; align-items: center; gap: 6px; position: sticky; top: 0; z-index: 35; height: calc(58px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 16px 0 6px; background: var(--ink-950); color: #fff; box-shadow: 0 1px 0 rgb(255 255 255 / .06); }
+  .owner-top-brand { min-width: 0; flex: 1; }
+  .owner-top-brand .brand b { font-size: 20px; }
+  .owner-menu-btn { position: relative; width: 46px; height: 46px; flex: none; display: grid; place-items: center; border: 0; border-radius: 14px; background: transparent; color: #D5DAE1; }
+  .owner-menu-btn:hover { background: var(--ink-800); color: #fff; }
+  .owner-menu-count { position: absolute; top: 5px; right: 3px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: var(--danger); color: #fff; font-size: 10.5px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--ink-950); }
+  .owner-scrim { display: block; position: fixed; inset: 0; z-index: 45; background: rgb(14 17 22 / .6); backdrop-filter: blur(2px); }
+  .owner-side { position: fixed; inset: 0 auto 0 0; z-index: 50; width: min(86vw, 300px); height: 100dvh; padding: calc(20px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom)); transform: translateX(-100%); visibility: hidden; transition: transform .22s ease-out, visibility .22s; }
+  .owner-side.is-open { transform: none; visibility: visible; box-shadow: 20px 0 50px -10px rgb(0 0 0 / .5); }
+  .owner-close-btn { display: grid; place-items: center; position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 10px; width: 42px; height: 42px; border: 0; border-radius: 12px; background: transparent; color: #D5DAE1; }
+  .owner-close-btn:hover { background: var(--ink-800); color: #fff; }
+  .owner-nav a { padding: 11px 12px; }
+  .owner-main { padding: 16px 16px 40px; gap: 16px; }
+  /* Demo bar: hidden on phones and tablets (use a computer for the demo controls). */
+  .owner-main > .demobar { display: none; }
+  /* Demo bar: one slim line under the top bar; the controls open on tap. */
+  .demobar { margin: 0 -16px; padding: 8px 16px; position: static; gap: 8px; }
+  .demobar .db-lbl, .demobar .db-long, .demobar > .sp { display: none; }
+  .demobar > svg { display: none; }
+  .demobar .clock { font-size: 12px; }
+  .demobar > button:not(.db-toggle) { display: none; }
+  .demobar.demobar-more > button { display: inline-flex; }
+  .demobar .db-toggle { display: inline-flex; margin-left: auto; }
+  .demobar.demobar-more .db-toggle svg { transform: rotate(180deg); }
+  .demobar .drift { order: 5; width: 100%; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .owner-side { transition: none; } }
+
+/* ---------- Phones: compact headings and summary boxes, tables become cards ---------- */
+@media (max-width: 640px) {
+  .pagehead { padding-top: 4px; gap: 12px; }
+  .pagehead h1 { font-size: 24px; }
+  .pagehead > * { min-width: 0; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { padding: 12px 13px; gap: 4px; }
+  .kpi .k-top { font-size: 12px; }
+  .kpi .ic { width: 26px; height: 26px; }
+  .kpi strong { font-size: 22px; }
+  .kpi .sub { font-size: 11.5px; }
+  .panel-h { padding: 14px 14px 10px; }
+  .panel-b { padding: 0 14px 14px; }
+
+  .tablewrap { overflow: visible; }
+  table.tbl, table.tbl tbody, table.tbl tr, table.tbl td { display: block; width: auto; min-width: 0 !important; }
+  table.tbl thead { display: none; }
+  table.tbl tbody { display: flex; flex-direction: column; gap: 10px; }
+  table.tbl tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  table.tbl tr.clickable:hover td { background: transparent; }
+  table.tbl tr.clickable:active { background: var(--bg); }
+  table.tbl td { padding: 0; border: 0; min-width: 0; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+  table.tbl td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 3px; font: 500 10px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  /* The first cell (who) is the card's title; actions, messages and empty states take the full width. */
+  table.tbl td:first-child, table.tbl td[data-label="Actions"], table.tbl td[data-label="Action"], table.tbl td[data-label="Message"], table.tbl td.empty, table.tbl td[colspan] { grid-column: 1 / -1; }
+  table.tbl td:first-child::before, table.tbl td.empty::before, table.tbl td[colspan]::before, table.tbl td[data-label=""]::before { display: none; }
+  table.tbl td[data-label=""]:empty { display: none; }
+  table.tbl tr:has(td.empty), table.tbl tr:has(td[colspan]) { display: block; border-style: dashed; }
+  table.tbl td .actions { justify-content: flex-start; flex-wrap: wrap; }
+
+  .pagehead > .sp { display: none; }
+  .pagehead > form, .pagehead > label { flex: 1 1 100%; }
+  .toast { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: none; }
 }
 
 /* ---------- Drawer / sheet ---------- */
@@ -468,3 +525,12 @@ a.kpi.on .k-more { opacity: 1; }
 .drift { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; color: #FCD34D; font-weight: 600; }
 .drift button { border-color: #FCD34D !important; color: #FCD34D !important; }
 .drift button:hover { background: rgb(252 211 77 / .12); }
+
+/* Phones: filter search boxes take the full row and are easy to tap. */
+@media (max-width: 640px) {
+  .filter-search { flex: 1 1 100%; width: 100%; min-width: 0; height: 42px; }
+  .filter-search input { font-size: 16px; }
+  .filters { padding: 0 14px 12px; }
+}
+/* Phones: 16px text in fields stops iPhone from zooming the page when a field is tapped. */
+@media (max-width: 640px) { input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; } }

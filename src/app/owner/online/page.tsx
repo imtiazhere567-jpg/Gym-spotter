@@ -144,7 +144,7 @@ export default async function OnlinePage({ searchParams }: { searchParams: Promi
               <tbody>
                 {pageRows.map((r) => (
                   <QuickRow key={r.id} memberId={r.id}>
-                    <td>
+                    <td data-label="Client">
                       <div className="person">
                         <div className="av">{initials(r.name)}</div>
                         <div>
@@ -153,9 +153,9 @@ export default async function OnlinePage({ searchParams }: { searchParams: Promi
                         </div>
                       </div>
                     </td>
-                    <td>{r.coach ?? <span className="badge b-over">No coach</span>}</td>
-                    <td>{feeBadge(r)}</td>
-                    <td className={styles.nowrap}>
+                    <td data-label="Coach">{r.coach ?? <span className="badge b-over">No coach</span>}</td>
+                    <td data-label="Fee">{feeBadge(r)}</td>
+                    <td data-label="Last check-in" className={styles.nowrap}>
                       {r.last ? (
                         <>
                           <b className="num">{r.last.weight.toFixed(1)} lb</b>
@@ -166,8 +166,8 @@ export default async function OnlinePage({ searchParams }: { searchParams: Promi
                         <span className="muted">No check-ins yet</span>
                       )}
                     </td>
-                    <td>{r.plan ? <span className="badge b-paid">Yes</span> : <span className="badge b-pend">Not yet</span>}</td>
-                    <td className="r num">{r.videos}</td>
+                    <td data-label="Plan this week">{r.plan ? <span className="badge b-paid">Yes</span> : <span className="badge b-pend">Not yet</span>}</td>
+                    <td data-label="Videos" className="r num">{r.videos}</td>
                   </QuickRow>
                 ))}
               </tbody>

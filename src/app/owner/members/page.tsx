@@ -126,7 +126,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
               <tbody>
                 {list.map((m) => (
                   <QuickRow key={m.id} memberId={m.id} className={m.id === newId ? s.rowNew : undefined}>
-                    <td>
+                    <td data-label="Member">
                       <div className="person">
                         <div className="av">{initials(m.name)}</div>
                         <div>
@@ -135,12 +135,12 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
                         </div>
                       </div>
                     </td>
-                    <td><TypeBadge type={m.type} /></td>
-                    <td>{m.packageName}<span className={`${s.sub} num`}>{fmtMoney(m.feeAmount)}</span></td>
-                    <td className="num">{fmtDay(m.joiningDate)}</td>
-                    <td className="num">{fmtDay(m.open?.dueDate ?? m.nextDueDate)}</td>
-                    <td><FeeBadge state={feeState(m.open, today)} frozen={m.status === "frozen"} /></td>
-                    <td>
+                    <td data-label="Type"><TypeBadge type={m.type} /></td>
+                    <td data-label="Package">{m.packageName}<span className={`${s.sub} num`}>{fmtMoney(m.feeAmount)}</span></td>
+                    <td data-label="Joined" className="num">{fmtDay(m.joiningDate)}</td>
+                    <td data-label="Next due" className="num">{fmtDay(m.open?.dueDate ?? m.nextDueDate)}</td>
+                    <td data-label="Fee status"><FeeBadge state={feeState(m.open, today)} frozen={m.status === "frozen"} /></td>
+                    <td data-label="PT trainer">
                       {m.hasPt && m.trainerName ? <b>{m.trainerName.split(" ")[0]}</b>
                         : m.trainerName ? <span className={s.sub}>Coach: {m.trainerName.split(" ")[0]}</span>
                         : <span className={s.sub}>—</span>}

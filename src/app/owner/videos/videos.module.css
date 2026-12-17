@@ -54,3 +54,6 @@
 .stats .statHero em { color: var(--volt-400); }
 /* KpiCard renders a .kpi button: reset its card look to match the strip */
 .stats :global(.kpi.kpi-btn) { flex-direction: row; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 14px; }
+
+/* Phones: the hover-only "Show" hint is not needed on touch. */
+@media (max-width: 640px) { .stat em { display: none; } .stat { padding: 12px 13px; } }

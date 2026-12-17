@@ -11,6 +11,7 @@ import { getLogo } from "@/lib/settings";
 import { logoutAction } from "../login/actions";
 import DemoBar from "./DemoBar";
 import OwnerNav from "./OwnerNav";
+import OwnerShell from "./OwnerShell";
 import { QuickViewProvider } from "./_lib/QuickView";
 
 export const dynamic = "force-dynamic";
@@ -23,10 +24,12 @@ export default async function OwnerLayout({ children }: { children: React.ReactN
   const logo = await getLogo(db);
   const [{ n }] = await db.select({ n: sql<number>`count(*)::int` }).from(payments).where(eq(payments.status, "overdue"));
 
+  const brand = <><GymLogo logo={logo} />{logo ? <b style={{ fontSize: 17 }}>{gym?.name ?? "Spotter Fitness"}</b> : <><b>spotter</b><span className="pill">AI</span></>}</>;
+
   return (
-    <div className="owner">
-      <aside className="owner-side">
-        <Link href="/owner" className="brand"><GymLogo logo={logo} />{logo ? <b style={{ fontSize: 17 }}>{gym?.name ?? "Spotter Fitness"}</b> : <><b>spotter</b><span className="pill">AI</span></>}</Link>
+    <OwnerShell overdue={n} brand={<Link href="/owner" className="brand">{brand}</Link>} sidebar={
+      <>
+        <Link href="/owner" className="brand">{brand}</Link>
         <div className="gymcard"><strong>{gym?.name ?? "Spotter Fitness"}</strong>{gym?.address ?? "Brooklyn, NY"} · {gym?.currency ?? "USD"}</div>
         <OwnerNav overdue={n} />
         <div className="owner-me">
@@ -34,11 +37,10 @@ export default async function OwnerLayout({ children }: { children: React.ReactN
           <div style={{ minWidth: 0, flex: 1 }}><b style={{ color: "#fff" }}>{session.name}</b><small>Owner</small></div>
           <form action={logoutAction}><button type="submit" aria-label="Log out" style={{ background: "none", border: 0, color: "#8B95A3", display: "grid" }}><LogOut size={17} /></button></form>
         </div>
-      </aside>
-      <div className="owner-main">
-        {DEMO_MODE && <DemoBar clock={fmtClock(now)} driftDays={Math.round((now.getTime() - Date.now()) / 86_400_000)} />}
-        <QuickViewProvider>{children}</QuickViewProvider>
-      </div>
-    </div>
+      </>
+    }>
+      {DEMO_MODE && <DemoBar clock={fmtClock(now)} driftDays={Math.round((now.getTime() - Date.now()) / 86_400_000)} />}
+      <QuickViewProvider>{children}</QuickViewProvider>
+    </OwnerShell>
   );
 }

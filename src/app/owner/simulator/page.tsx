@@ -356,11 +356,11 @@ export default async function SimulatorPage({ searchParams }: { searchParams: SP
                       const [sl, sb] = STATUS_LABELS[r.status] ?? [r.status, "b-muted"];
                       return (
                         <tr key={r.id}>
-                          <td className={styles.logTime}>{fmtMoment(new Date(r.at))}</td>
-                          <td><Link href={qs({ chat: r.userId, app: appId })} className={styles.logWho}><b>{r.name}</b><span>{ROLE_LABELS[r.role]}{r.direction === "in" ? " · reply" : ""}</span></Link></td>
-                          <td><span className={`badge ${tb}`}>{tl}</span></td>
-                          <td><span className={`badge ${cb}`}>{cl}</span></td>
-                          <td><span className={`badge ${sb}`}>{sl}</span></td>
+                          <td data-label="Time" className={styles.logTime}>{fmtMoment(new Date(r.at))}</td>
+                          <td data-label="Recipient"><Link href={qs({ chat: r.userId, app: appId })} className={styles.logWho}><b>{r.name}</b><span>{ROLE_LABELS[r.role]}{r.direction === "in" ? " · reply" : ""}</span></Link></td>
+                          <td data-label="Type"><span className={`badge ${tb}`}>{tl}</span></td>
+                          <td data-label="Channel"><span className={`badge ${cb}`}>{cl}</span></td>
+                          <td data-label="Status"><span className={`badge ${sb}`}>{sl}</span></td>
                         </tr>
                       );
                     })}

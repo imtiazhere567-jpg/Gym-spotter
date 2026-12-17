@@ -266,18 +266,18 @@ export default async function OwnerDashboard({ searchParams }: { searchParams: P
                   const lr = lastRem.get(r.userId);
                   return (
                     <QuickRow key={r.p.id} memberId={r.memberId}>
-                      <td>
+                      <td data-label="Member">
                         <div className="person">
                           <div className="av">{initials(r.name)}</div>
                           <div><b>{r.name}</b><span>{r.type === "online" ? "Online client" : "Offline member"}</span></div>
                         </div>
                       </td>
-                      <td>{r.packageName}{r.hasPt ? " + PT" : ""}</td>
-                      <td className="num">{fmtDay(r.p.dueDate)}</td>
-                      <td>{tab === "due" ? <span className="badge b-pend">Due today</span> : <span className="badge b-over">Overdue · {late}d</span>}</td>
-                      <td className={s.lastRem}>{lr ? fmtWhen(lr.at, today, lr.channel) : "None yet"}</td>
-                      <td className={s.amt}>{fmtMoney(r.p.amount)}</td>
-                      <td>
+                      <td data-label="Package">{r.packageName}{r.hasPt ? " + PT" : ""}</td>
+                      <td data-label="Due date" className="num">{fmtDay(r.p.dueDate)}</td>
+                      <td data-label="Status">{tab === "due" ? <span className="badge b-pend">Due today</span> : <span className="badge b-over">Overdue · {late}d</span>}</td>
+                      <td data-label="Last reminder" className={s.lastRem}>{lr ? fmtWhen(lr.at, today, lr.channel) : "None yet"}</td>
+                      <td data-label="Amount" className={s.amt}>{fmtMoney(r.p.amount)}</td>
+                      <td data-label="Actions">
                         <div className="actions">
                           <RemindButton paymentId={r.p.id} name={r.name} />
                           <MarkPaidButton paymentId={r.p.id} name={r.name} />

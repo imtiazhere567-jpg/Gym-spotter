@@ -34,12 +34,29 @@
 
 @media (max-width: 900px) {
   .wrap { grid-template-columns: 1fr; }
-  .brand { min-height: 0; padding: 28px 20px 32px; gap: 72px; }
+  .brand { min-height: 0; padding: 24px 20px 64px; gap: 40px; }
   .pitch h1 { font-size: 34px; }
   .points { gap: 22px; }
   .points b { font-size: 22px; }
 }
-@media (max-width: 460px) { .demos { grid-template-columns: 1fr; } }
+
+/* Phones: a short photo header (logo + headline) and the login card straight after it. */
+@media (max-width: 640px) {
+  .brand { padding: calc(18px + env(safe-area-inset-top)) 20px 56px; gap: 26px; }
+  .pitch { gap: 8px; }
+  .eyebrow, .pitch p, .points { display: none; }
+  .pitch h1 { font-size: 30px; line-height: 1.02; }
+  .main { place-items: start stretch; padding: 0 16px 32px; margin-top: -32px; position: relative; z-index: 2; }
+  .card { width: 100%; gap: 16px; background: var(--card); border-radius: 20px; padding: 22px 18px 20px; box-shadow: 0 12px 32px -16px rgb(14 17 22 / .35); }
+  .card h2 { font-size: 24px; }
+  .card > div:first-child p { font-size: 13.5px; }
+  .demoHead { padding-top: 14px; }
+  .demos { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .demo { flex-direction: column; align-items: flex-start; gap: 8px; padding: 11px 12px; }
+  .demo small { display: none; }
+  .demo b { font-size: 13.5px; }
+  .demoIc { width: 28px; height: 28px; border-radius: 8px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .photo { animation: settle 1.2s ease-out both; }
   @keyframes settle { from { transform: scale(1.07); } to { transform: scale(1.02); } }

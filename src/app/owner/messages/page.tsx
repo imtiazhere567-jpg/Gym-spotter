@@ -120,17 +120,17 @@ export default async function MessagesPage({ searchParams }: { searchParams: SP 
                   const [sl, sb] = STATUS_LABELS[r.status] ?? [r.status, "b-muted"];
                   return (
                     <MessageRow key={r.id} id={r.id} className={r.status === "failed" ? styles.rowFail : r.direction === "in" ? styles.rowIn : undefined}>
-                      <td className={`num ${styles.time}`}>{fmtMoment(r.sentAt ?? r.scheduledFor)}</td>
-                      <td>
+                      <td data-label="When" className={`num ${styles.time}`}>{fmtMoment(r.sentAt ?? r.scheduledFor)}</td>
+                      <td data-label="Recipient">
                         <span className={`person ${styles.who}`}>
                           <span className="av">{initials(r.name)}</span>
                           <span><b>{r.name}</b><span>{ROLE_LABELS[r.role] ?? r.role}{r.direction === "in" ? " · replied" : ""}</span></span>
                         </span>
                       </td>
-                      <td className={styles.body}><span>{r.body}</span>{r.error && <small className={styles.err}>{r.error}</small>}</td>
-                      <td><span className={`badge ${tb}`}>{tl}</span></td>
-                      <td><span className={`badge ${cb}`}>{cl}</span></td>
-                      <td><span className={`badge ${sb}`}>{sl}</span></td>
+                      <td data-label="Message" className={styles.body}><span>{r.body}</span>{r.error && <small className={styles.err}>{r.error}</small>}</td>
+                      <td data-label="Type"><span className={`badge ${tb}`}>{tl}</span></td>
+                      <td data-label="Channel"><span className={`badge ${cb}`}>{cl}</span></td>
+                      <td data-label="Status"><span className={`badge ${sb}`}>{sl}</span></td>
                     </MessageRow>
                   );
                 })}

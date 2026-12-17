@@ -268,26 +268,26 @@ export default async function FeesPage({ searchParams }: { searchParams: Promise
                   const sel = r.invoiceId != null && r.invoiceId === receipt?.invoiceId;
                   return (
                     <QuickRow key={r.id} memberId={r.memberId} className={sel ? styles.sel : undefined}>
-                      <td>
+                      <td data-label="Member">
                         <div className="person">
                           <div className="av">{initials(r.name)}</div>
                           <div><b>{r.name}</b><span>{r.type === "online" ? "Online client" : r.hasPt ? "Offline · PT" : "Offline member"}</span></div>
                         </div>
                       </td>
-                      <td>{r.pkg}</td>
-                      <td className={`num ${styles.nowrap}`}>{fmtDay(r.periodStart)} – {fmtDay(r.periodEnd)}</td>
-                      <td className={`num ${styles.nowrap}`}>{fmtDayLong(r.dueDate)}</td>
-                      <td>{badge(r)}</td>
-                      <td className={styles.nowrap}>{r.method ? <>{METHOD[r.method]}{payRef(r.method, r.providerRef) && <small className="muted" style={{ display: "block" }}>{payRef(r.method, r.providerRef)}</small>}</> : <span className="muted">—</span>}</td>
-                      <td className={`r num ${styles.amt}`}>{fmtMoney(r.amount)}</td>
-                      <td className={styles.nowrap}>
+                      <td data-label="Package">{r.pkg}</td>
+                      <td data-label="Period" className={`num ${styles.nowrap}`}>{fmtDay(r.periodStart)} – {fmtDay(r.periodEnd)}</td>
+                      <td data-label="Due date" className={`num ${styles.nowrap}`}>{fmtDayLong(r.dueDate)}</td>
+                      <td data-label="Status">{badge(r)}</td>
+                      <td data-label="Method" className={styles.nowrap}>{r.method ? <>{METHOD[r.method]}{payRef(r.method, r.providerRef) && <small className="muted" style={{ display: "block" }}>{payRef(r.method, r.providerRef)}</small>}</> : <span className="muted">—</span>}</td>
+                      <td data-label="Amount" className={`r num ${styles.amt}`}>{fmtMoney(r.amount)}</td>
+                      <td data-label="Invoice" className={styles.nowrap}>
                         {r.invoiceNo ? (
                           <><span className={styles.mono}>{r.invoiceNo}</span><span className={styles.sub}>Paid {r.paidAt ? fmtDay(dayOf(r.paidAt)) : ""}</span></>
                         ) : (
                           <span className={styles.sub}>Issued when paid</span>
                         )}
                       </td>
-                      <td>
+                      <td data-label="Action">
                         {r.status === "paid" ? (
                           <div className="actions">
                             {r.invoiceId && (

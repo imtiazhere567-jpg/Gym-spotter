@@ -223,13 +223,13 @@ export default async function SessionsPage({ searchParams }: { searchParams: Pro
                 <tbody>
                   {schedules.map((s) => (
                     <QuickRow key={s.id} memberId={s.memberId} className={s.active ? undefined : styles.inactive}>
-                      <td><div className="person"><div className="av">{initials(s.member)}</div><b>{s.member}</b></div></td>
-                      <td>{s.trainer}</td>
-                      <td className={styles.nowrap}>{dayList(s.days)}</td>
-                      <td className={`num ${styles.nowrap}`}>{fmtTime(s.time)} · {s.duration} min</td>
-                      <td>{s.focus ?? <span className="muted">—</span>}</td>
-                      <td>{s.active ? <span className="badge b-paid">Active</span> : <span className="badge b-muted">Stopped</span>}</td>
-                      <td><div className="actions">{s.active ? <DeactivateButton scheduleId={s.id} name={s.member} /> : <span className="muted">—</span>}</div></td>
+                      <td data-label="Member"><div className="person"><div className="av">{initials(s.member)}</div><b>{s.member}</b></div></td>
+                      <td data-label="Trainer">{s.trainer}</td>
+                      <td data-label="Days" className={styles.nowrap}>{dayList(s.days)}</td>
+                      <td data-label="Time" className={`num ${styles.nowrap}`}>{fmtTime(s.time)} · {s.duration} min</td>
+                      <td data-label="Focus">{s.focus ?? <span className="muted">—</span>}</td>
+                      <td data-label="Status">{s.active ? <span className="badge b-paid">Active</span> : <span className="badge b-muted">Stopped</span>}</td>
+                      <td data-label="Action"><div className="actions">{s.active ? <DeactivateButton scheduleId={s.id} name={s.member} /> : <span className="muted">—</span>}</div></td>
                     </QuickRow>
                   ))}
                 </tbody>

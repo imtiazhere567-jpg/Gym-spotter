@@ -211,3 +211,9 @@
 .pkgForm { display: flex; flex-direction: column; gap: 14px; }
 .check { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
 .check input { width: 16px; height: 16px; accent-color: var(--ink-950); }
+
+/* Phones: two boxes per row, full-width search. */
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search { width: 100%; height: 44px; }
+}

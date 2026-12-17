@@ -62,3 +62,6 @@
 .stat:hover em, .stat:focus-visible em, .statOn em { opacity: 1; }
 .statOn { border-color: var(--volt-700) !important; box-shadow: 0 0 0 3px var(--volt-50); }
 .stats .hero em { color: var(--volt-400); }
+
+/* Phones: the hover-only "Show" hint is not needed on touch. */
+@media (max-width: 640px) { .stat em { display: none; } .stat { padding: 12px 13px; } }

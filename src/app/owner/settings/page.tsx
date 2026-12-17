@@ -1,3 +1,4 @@
+import MobileChoice from "@/components/MobileChoice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Bell, Building2, CreditCard, Database, Dumbbell, Palette, Plug } from "lucide-react";
@@ -45,7 +46,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       </div>
 
       <div className={s.layout}>
-        <nav className={s.nav} aria-label="Settings sections">
+        <MobileChoice label="Settings section" value={tab} options={TABS.map((t) => ({ value: t.id, label: t.title, hint: t.desc, href: `/owner/settings?tab=${t.id}`, icon: <t.icon size={16} /> }))} />
+        <nav className={`${s.nav} hide-m`} aria-label="Settings sections">
           {TABS.map((t) => (
             <Link key={t.id} href={`/owner/settings?tab=${t.id}`} className={t.id === tab ? s.on : undefined} aria-current={t.id === tab ? "page" : undefined}>
               <span className={s.navIc} aria-hidden="true"><t.icon size={16} /></span>

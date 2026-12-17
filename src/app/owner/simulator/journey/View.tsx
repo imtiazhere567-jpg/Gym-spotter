@@ -1,3 +1,4 @@
+import MobileChoice from "@/components/MobileChoice";
 import Link from "next/link";
 import { and, asc, desc, eq, gt, inArray, ne, sql } from "drizzle-orm";
 import { ArrowLeft, BellRing, CalendarCheck, CircleAlert, CircleCheck, Dumbbell, FileText, HeartHandshake, Salad, Smartphone, Timer, UserPlus, Utensils } from "lucide-react";
@@ -46,7 +47,8 @@ async function StartPanel({ withPt, base }: { withPt: boolean; base: string }) {
       <div className="panel">
         <div className="panel-h">
           <h2>Step 1 · Register a member</h2><span className="sp" />
-          <div className="tabs" role="tablist" aria-label="Member type">
+          <MobileChoice label="Member type" value={withPt ? "pt" : "simple"} options={[{ value: "simple", label: "Simple member", href: `${base}?type=simple` }, { value: "pt", label: "With personal trainer", href: `${base}?type=pt` }]} />
+          <div className="tabs hide-m" role="tablist" aria-label="Member type">
             <Link href={`${base}?type=simple`} className={!withPt ? "on" : ""} role="tab" aria-selected={!withPt}>Simple member</Link>
             <Link href={`${base}?type=pt`} className={withPt ? "on" : ""} role="tab" aria-selected={withPt}>With personal trainer</Link>
           </div>

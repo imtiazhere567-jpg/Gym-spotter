@@ -1,3 +1,4 @@
+import MobileChoice from "@/components/MobileChoice";
 import Link from "next/link";
 import { ChevronRight, Users } from "lucide-react";
 import { getDb } from "@/db";
@@ -32,7 +33,8 @@ export default async function TrainerClients({ searchParams }: { searchParams: P
         <div className={s.head}><div><small>{all.length} {all.length === 1 ? "person" : "people"} you coach</small><h1>Clients</h1></div></div>
       </header>
       <main className="m-body">
-        <nav className="chips" aria-label="Filter clients">
+        <MobileChoice label="Filter clients" value={filter} options={FILTERS.map((x) => ({ value: x.key, label: x.label, count: count(x.key), href: x.key === "all" ? "/trainer/clients" : `/trainer/clients?f=${x.key}` }))} />
+        <nav className="chips hide-m" aria-label="Filter clients">
           {FILTERS.map((x) => (
             <Link key={x.key} href={x.key === "all" ? "/trainer/clients" : `/trainer/clients?f=${x.key}`}
               className={`chip ${filter === x.key ? "on" : ""}`} aria-current={filter === x.key ? "page" : undefined}>

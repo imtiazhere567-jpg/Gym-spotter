@@ -1,3 +1,4 @@
+import MobileChoice from "@/components/MobileChoice";
 import Link from "next/link";
 import { AlertTriangle, CalendarCheck, CalendarClock, Hourglass, Inbox, PartyPopper, Search, UserPlus, Users, Wallet } from "lucide-react";
 import { getDb } from "@/db";
@@ -237,7 +238,8 @@ export default async function OwnerDashboard({ searchParams }: { searchParams: P
       <section className="panel" aria-labelledby="fees-title">
         <div className="panel-h">
           <h2 id="fees-title">Fees needing action</h2><span className="sp" />
-          <nav className="tabs" aria-label="Fee lists">
+          <MobileChoice label="Fee list" value={tab} options={[{ value: "overdue", label: "Overdue", count: overdue.length, href: feeHref({ tab: undefined, fp: undefined }) }, { value: "due", label: "Due today", count: dueToday.length, href: feeHref({ tab: "due", fp: undefined }) }]} />
+          <nav className="tabs hide-m" aria-label="Fee lists">
             <Link href={feeHref({ tab: undefined, fp: undefined })} scroll={false} className={tab === "overdue" ? "on" : ""} aria-current={tab === "overdue" ? "page" : undefined}>
               Overdue<span className={s.n}>{overdue.length}</span>
             </Link>

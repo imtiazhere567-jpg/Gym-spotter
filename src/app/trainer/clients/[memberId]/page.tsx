@@ -1,3 +1,4 @@
+import MobileChoice from "@/components/MobileChoice";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { and, asc, desc, eq, isNotNull, or } from "drizzle-orm";
@@ -71,7 +72,8 @@ export default async function ClientDetail({ params, searchParams }: {
           <div className={s.fact}><span>Member since</span><b className="num">{fmtDayLong(c.member.joiningDate)}</b></div>
         </div>
 
-        <nav className={s.seg} aria-label="Client sections">
+        <MobileChoice label="Client section" value={tab} options={TABS.map((t) => ({ value: t.key, label: t.label, href: `/trainer/clients/${memberId}?tab=${t.key}` }))} />
+        <nav className={`${s.seg} hide-m`} aria-label="Client sections">
           {TABS.map((t) => (
             <Link key={t.key} href={`/trainer/clients/${memberId}?tab=${t.key}`} aria-current={tab === t.key ? "page" : undefined} scroll={false}>{t.label}</Link>
           ))}

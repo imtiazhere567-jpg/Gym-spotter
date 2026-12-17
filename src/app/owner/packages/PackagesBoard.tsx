@@ -1,4 +1,5 @@
 "use client";
+import MobileChoice from "@/components/MobileChoice";
 import { useMemo, useState } from "react";
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, CalendarDays, Check, Dumbbell, Layers, MonitorSmartphone, Package, Pencil, Plus, Search, Users, Wallet, X } from "lucide-react";
 import Dropdown from "@/components/Dropdown";
@@ -56,7 +57,8 @@ export default function PackagesBoard({ pkgs }: { pkgs: Row[] }) {
 
       <section className="panel">
         <div className={s.toolbar}>
-          <div className={s.seg} role="tablist" aria-label="Package type">
+          <MobileChoice className={s.segM} label="Package type" value={type} onChange={(v) => setType(v as typeof type)} options={([["", "All packages"], ["gym", "In-gym"], ["online", "Online"]] as const).map(([k, l]) => ({ value: k, label: l, count: k === "" ? pkgs.length : pkgs.filter((p) => (k === "online" ? p.isOnline : !p.isOnline)).length }))} />
+          <div className={`${s.seg} hide-m`} role="tablist" aria-label="Package type">
             {([["", "All", Layers], ["gym", "In-gym", Dumbbell], ["online", "Online", MonitorSmartphone]] as const).map(([k, l, Icon]) => (
               <button key={k} type="button" role="tab" aria-selected={type === k} className={type === k ? s.segOn : ""} onClick={() => setType(k)}>
                 <Icon size={15} />{l}<span>{k === "" ? pkgs.length : pkgs.filter((p) => (k === "online" ? p.isOnline : !p.isOnline)).length}</span>

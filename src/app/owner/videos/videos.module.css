@@ -57,3 +57,5 @@
 
 /* Phones: the hover-only "Show" hint is not needed on touch. */
 @media (max-width: 640px) { .stat em { display: none; } .stat { padding: 12px 13px; } }
+
+.catsM { padding: 14px 14px 10px; }

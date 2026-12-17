@@ -1,3 +1,4 @@
+import MobileChoice from "@/components/MobileChoice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { asc, sql } from "drizzle-orm";
@@ -83,7 +84,8 @@ export default async function VideosPage({ searchParams }: { searchParams: Promi
       </section>
 
       <section className="panel">
-        <nav className={s.cats} aria-label="Categories">
+        <MobileChoice className={s.catsM} label="Category" value={catId ? String(catId) : ""} options={[{ value: "", label: "All categories", count: vids.length, href: href({ cat: undefined }) }, ...cats.map((c) => ({ value: String(c.id), label: c.name, count: countIn(c.id), href: href({ cat: String(c.id) }) }))]} />
+        <nav className={`${s.cats} hide-m`} aria-label="Categories">
           <Link href={href({ cat: undefined })} className={`${s.cat} ${!catId ? s.catOn : ""}`} scroll={false}>All <span>{vids.length}</span></Link>
           {cats.map((c) => (
             <Link key={c.id} href={href({ cat: String(c.id) })} className={`${s.cat} ${catId === c.id ? s.catOn : ""}`} scroll={false}>

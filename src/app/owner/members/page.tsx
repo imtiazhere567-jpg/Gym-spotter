@@ -1,3 +1,4 @@
+import MobileChoice from "@/components/MobileChoice";
 import Link from "next/link";
 import { Search, SearchX } from "lucide-react";
 import { getDb } from "@/db";
@@ -102,7 +103,8 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
           <h2 id="list-title">{q ? `Results for “${q}”` : f === "all" ? "All members" : `${LABEL[f]} members`}</h2>
           {q && <Link className="link" href={href({ q: "" })}>Clear search</Link>}
           <span className="sp" />
-          <nav className="chips" aria-label="Filter members">
+          <MobileChoice label="Filter members" value={f} options={FILTERS.map((k) => ({ value: k, label: LABEL[k], count: counts[k], href: href({ f: k }) }))} />
+          <nav className="chips hide-m" aria-label="Filter members">
             {FILTERS.map((k) => (
               <Link key={k} href={href({ f: k })} className={`chip${f === k ? " on" : ""}`} aria-current={f === k ? "page" : undefined}>
                 {LABEL[k]} <span className={s.n}>{counts[k]}</span>

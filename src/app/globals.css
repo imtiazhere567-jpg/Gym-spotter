@@ -534,3 +534,11 @@ a.kpi.on .k-more { opacity: 1; }
 }
 /* Phones: 16px text in fields stops iPhone from zooming the page when a field is tapped. */
 @media (max-width: 640px) { input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; } }
+
+/* Chip / tab rows become a dropdown on phones (MobileChoice). */
+.m-only { display: none; }
+@media (max-width: 640px) {
+  .m-only { display: block; }
+  .hide-m { display: none !important; }
+  .panel-h .m-choice { flex: 1 1 100%; }
+}

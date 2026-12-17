@@ -1,4 +1,5 @@
 "use client";
+import MobileChoice from "@/components/MobileChoice";
 import { useEffect, useState } from "react";
 import { CalendarDays, ChevronRight, Dumbbell, Mail, MonitorSmartphone, Phone, Sparkles, X } from "lucide-react";
 import { initials } from "@/components/Logo";
@@ -84,7 +85,8 @@ export default function TrainerCard({ t }: { t: TrainerDetail }) {
               <span><Phone size={14} />{t.phone}</span>
               <span><Mail size={14} />{t.email}</span>
             </div>
-            <nav className={s.tabs} role="tablist" aria-label="Trainer details">
+            <MobileChoice label="Trainer details" value={tab} onChange={(v) => setTab(v as typeof tab)} options={[{ value: "pt", label: "PT clients", count: t.ptClients.length }, { value: "online", label: "Online clients", count: t.onlineClients.length }, { value: "week", label: "This week" }]} />
+            <nav className={`${s.tabs} hide-m`} role="tablist" aria-label="Trainer details">
               {([["pt", `PT clients (${t.ptClients.length})`], ["online", `Online clients (${t.onlineClients.length})`], ["week", "This week"]] as const).map(([k, l]) => (
                 <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? s.tabOn : ""} onClick={() => setTab(k)}>{l}</button>
               ))}

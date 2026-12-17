@@ -310,7 +310,7 @@ export default async function SimulatorPage({ searchParams }: { searchParams: SP
               <span className="meta">See exactly what they see</span>
             </div>
             <div className="panel-b">
-              <div className={styles.quick}>
+              <div className={`${styles.quick} hide-m`}>
                 {quickPeople.map((p) => (
                   <form key={p.id} action={viewAsAction}>
                     <input type="hidden" name="userId" value={p.id} />

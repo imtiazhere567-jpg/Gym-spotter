@@ -1,3 +1,4 @@
+import MobileChoice from "@/components/MobileChoice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { and, desc, eq, gte, ilike, inArray, lt, or, sql, type SQL } from "drizzle-orm";
@@ -243,7 +244,8 @@ export default async function FeesPage({ searchParams }: { searchParams: Promise
             <h2>Payments</h2>
             <span className="meta">{month ? `${monthName(Number(month.slice(5)))} ${month.slice(0, 4)}` : "Open fees + paid in the last 60 days"} · click a row for details</span>
             <span className="sp" />
-            <nav className="tabs" aria-label="Filter payments">
+            <MobileChoice label="Filter payments" value={tab} options={TABS.map((t) => ({ value: t.key, label: t.label, count: counts[t.key], href: qs({ tab: t.key === "all" ? undefined : t.key, inv: undefined, page: undefined }) }))} />
+            <nav className="tabs hide-m" aria-label="Filter payments">
               {TABS.map((t) => (
                 <Link key={t.key} href={qs({ tab: t.key === "all" ? undefined : t.key, inv: undefined, page: undefined })} className={tab === t.key ? "on" : ""} aria-current={tab === t.key ? "page" : undefined}>
                   {t.label}<span className={styles.n}>{counts[t.key]}</span>
